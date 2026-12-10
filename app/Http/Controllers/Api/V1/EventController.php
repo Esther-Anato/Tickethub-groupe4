@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Api\V1;
-
+use App\Actions\ShowPublishedEvent;
 use App\Actions\ListPublishedEvents;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V1\ListEventsRequest;
@@ -10,12 +10,17 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class EventController extends Controller
 {
-    public function index(ListEventsRequest $request, ListPublishedEvents $action): AnonymousResourceCollection
+    public function index (ListEventsRequest $request, ListPublishedEvents $action): AnonymousResourceCollection
     {
+
         $events = $action->handle(
             perPage: $request->integer('per_page', 15),
         );
 
         return EventResource::collection($events);
     }
+    public function show(int $event, ShowPublishedEvent $action): EventResource
+{
+    return EventResource::make($action->handle($event));
+}
 }

@@ -8,8 +8,8 @@ tri par `id`. Temps des requêtes mesuré avec Tinker (médiane de 5 exécutions
 
 | Stratégie        | Page 1  | Page 20 000 |
 |------------------|---------|-------------|
-| `paginate()`       | ____ ms | ____ ms     |
-| `cursorPaginate()` | ____ ms | ____ ms     |
+| `paginate()`       | 106.6 ms | 346.1 ms     |
+| `cursorPaginate()` | 2.0 ms | 2.6 ms     |
 
 ## Décision
 
